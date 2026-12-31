@@ -1,0 +1,14 @@
+MISE EN ROUTE
+1. config.js : mettre le numéro WhatsApp.
+2. console.firebase.google.com : créer un projet et une application Web,
+   copier les valeurs dans config.js.
+3. Authentication : activer Email/Mot de passe, ajouter votre utilisateur.
+4. Firestore : créer la base, coller firestore.rules dans "Règles"
+   avec votre UID, puis publier.
+5. cloudinary.com : créer un "upload preset" en mode Unsigned (limiter aux
+   images), puis remplir cloudName et uploadPreset dans config.js.
+6. Mettre tout le dossier en ligne. Administration : adresse-du-site/admin/
+
+Une fois Firebase configuré, le site affiche les articles de l'administration
+(la liste d'exemple disparaît) : ajoutez-les depuis admin/.
+Le dossier images/ contient les photos d'exemple à republier.

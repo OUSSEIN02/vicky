@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Vicklux</title>
+  <link rel="icon" href="../images/logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="login" id="loginView" hidden>
+    <form id="login" class="box">
+      <img src="../images/logo.jpg" alt="" class="logo">
+      <h1>Administration</h1>
+      <label>Email <input type="email" name="email" required autocomplete="username"></label>
+      <label>Mot de passe <input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn">Se connecter</button>
+      <p id="loginError" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside id="sidebar">
+      <div class="brand"><img src="../images/logo.jpg" alt="" class="logo">Vicklux</div>
+      <nav>
+        <button data-view="dashboard" class="active">▦ Tableau de bord</button>
+        <button data-view="articles">☰ Articles</button>
+        <button data-view="ajout">＋ Ajouter</button>
+        <a href="../index.html" target="_blank">↗ Voir le site</a>
+      </nav>
+      <button id="logout">⎋ Se déconnecter</button>
+    </aside>
+
+    <main>
+      <header>
+        <button id="menu" aria-label="Menu">☰</button>
+        <h1 id="title">Tableau de bord</h1>
+        <span id="user"></span>
+      </header>
+      <p id="info" role="status"></p>
+
+      <section id="dashboard">
+        <div class="stats" id="stats"></div>
+        <div class="box"><h2>Derniers articles</h2><div class="scroll"><table id="recent"></table></div></div>
+      </section>
+
+      <section id="articles" hidden>
+        <div class="box">
+          <div class="tools">
+            <input type="search" id="search" placeholder="Rechercher un article…" aria-label="Rechercher">
+            <select id="filter" aria-label="Catégorie"><option value="">Toutes les catégories</option><option value="collier">Colliers</option><option value="bracelet">Bracelets</option><option value="bague">Bagues</option></select>
+          </div>
+          <div class="scroll"><table id="list"></table></div>
+        </div>
+      </section>
+
+      <section id="ajout" hidden>
+        <form id="add" class="box">
+          <label>Nom <input name="nom" required placeholder="Ex : Bague gravée"></label>
+          <div class="two">
+            <label>Catégorie <select name="categorie"><option value="collier">Collier</option><option value="bracelet">Bracelet</option><option value="bague">Bague</option></select></label>
+            <label>Prix (FCFA) <input type="number" name="prix" min="0" placeholder="Vide = sur demande"></label>
+          </div>
+          <label class="drop">Choisir une ou plusieurs photos <input type="file" name="photos" accept="image/*" multiple required></label>
+          <div id="preview"></div>
+          <button class="btn">Publier</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="edit">
+    <form method="dialog">
+      <h2>Modifier l’article</h2>
+      <label>Nom <input name="nom" required></label>
+      <label>Catégorie <select name="categorie"><option value="collier">Collier</option><option value="bracelet">Bracelet</option><option value="bague">Bague</option></select></label>
+      <label>Prix (FCFA) <input type="number" name="prix" min="0"></label>
+      <div class="tools"><button class="btn ghost" value="cancel" formnovalidate>Annuler</button><button class="btn" value="ok">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
